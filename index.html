@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sun Tzu × Guerra Rusia/Ucrania — Grupo 05 ESCAP FAP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes barGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fu{animation:fadeUp .5s ease forwards}
+.bar-v{animation:barGrow .6s ease forwards;transform-origin:bottom}
+.bar-h{animation:barGrowX .6s ease forwards;transform-origin:left}
+@media(max-width:700px){
+  .landing-grid{grid-template-columns:1fr!important}
+}
+svg text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+
+.analysis-shell{font-size:15px}
+.analysis-shell p{font-size:14px!important}
+.analysis-shell h2{font-size:22px!important}
+.analysis-shell button{font-size:13px!important}
+.analysis-shell table{font-size:13px!important}
+.analysis-shell th,.analysis-shell td{padding:9px 10px!important}
+.analysis-shell a{font-size:11px!important}
+.analysis-shell .small-note{font-size:11px!important}
+.war-shadow{
+  position:absolute;
+  pointer-events:none;
+  opacity:.10;
+  filter:blur(.2px);
+  color:currentColor;
+}
+.war-shadow svg{width:100%;height:100%;display:block}
+.war-tank{left:3%;bottom:7%;width:230px;height:120px;transform:rotate(-4deg)}
+.war-jet{right:2%;top:12%;width:260px;height:130px;transform:rotate(6deg)}
+.war-drone{right:13%;bottom:10%;width:150px;height:90px;transform:rotate(-8deg)}
+.war-radar{left:12%;top:13%;width:130px;height:130px}
+.war-lines{
+  position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:
+    radial-gradient(circle at 15% 25%, transparent 0 72px, currentColor 73px 74px, transparent 75px),
+    radial-gradient(circle at 85% 70%, transparent 0 110px, currentColor 111px 112px, transparent 113px),
+    linear-gradient(120deg,transparent 0 47%,currentColor 47.2% 47.45%,transparent 47.7% 100%);
+}
+.theme-toggle-landing{
+  position:absolute;top:18px;right:18px;z-index:5;
+  border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+@media(max-width:700px){
+  .analysis-shell{font-size:14px}
+  .analysis-shell p{font-size:13px!important}
+  .analysis-shell h2{font-size:19px!important}
+  .war-tank{width:150px;height:80px;left:-15px}
+  .war-jet{width:170px;height:90px;right:-20px}
+  .war-drone{width:100px;height:65px;right:4%}
+  .war-radar{width:90px;height:90px;left:2%}
+  .theme-toggle-landing{top:12px;right:12px;padding:7px 10px}
+}
+
+.doctrine-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(250px,.85fr);
+  gap:16px;
+  align-items:start;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(128,128,128,.18);
+}
+.doctrine-box{
+  border-radius:8px;
+  padding:14px;
+  position:relative;
+  overflow:hidden;
+}
+.doctrine-box:before{
+  content:"“";
+  position:absolute;
+  right:10px;
+  top:-15px;
+  font-family:Georgia,serif;
+  font-size:82px;
+  line-height:1;
+  opacity:.08;
+}
+.doctrine-title{
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  margin-bottom:7px;
+}
+.doctrine-quote{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:15px;
+  font-style:italic;
+  line-height:1.55;
+  margin-bottom:10px;
+}
+.doctrine-reading{
+  font-size:13px;
+  line-height:1.55;
+}
+.doctrine-source{
+  font-size:10px;
+  margin-top:9px;
+  opacity:.72;
+}
+.compare-table th{
+  font-size:15px!important;
+  padding:11px 10px!important;
+}
+.compare-table td{
+  font-size:14px!important;
+  line-height:1.4!important;
+  padding:10px 11px!important;
+}
+.compare-table td:last-child{
+  font-size:13px!important;
+  font-weight:700;
+}
+@media(max-width:760px){
+  .doctrine-layout{grid-template-columns:1fr}
+  .doctrine-quote{font-size:14px}
+  .doctrine-reading{font-size:12px}
+  .compare-table th{font-size:13px!important}
+  .compare-table td{font-size:12px!important;padding:8px 7px!important}
+  .compare-table td:last-child{font-size:11px!important}
+}
+</style>
+</head>
+<body><div id="root"></div>
+<script type="text/babel">
+const{useState,useEffect}=React;
+const TH={
+dark:{bg:"#0a0e17",bg2:"#0d1220",card:"rgba(255,255,255,0.035)",cb:"rgba(255,255,255,0.07)",tx:"#e0e0e0",tx2:"#999",tx3:"#555",nav:"#0d1220ee",hd:"#fff",acc:"#c9a84c",ag:"rgba(201,168,76,0.12)",bt:"#0a0e17",lk:"#5b9bd5",bdr:"#1a1a2e",tbg:"#0f1520",ta:"rgba(255,255,255,0.025)",corner:"rgba(201,168,76,0.18)",chartBg:"rgba(255,255,255,0.02)",barLabel:"#ccc"},
+light:{bg:"#f3f4f6",bg2:"#fff",card:"rgba(0,0,0,0.025)",cb:"rgba(0,0,0,0.08)",tx:"#1e293b",tx2:"#64748b",tx3:"#94a3b8",nav:"#ffffffee",hd:"#0f172a",acc:"#92700c",ag:"rgba(146,112,12,0.07)",bt:"#fff",lk:"#2563eb",bdr:"#e2e8f0",tbg:"#fff",ta:"rgba(0,0,0,0.03)",corner:"rgba(146,112,12,0.3)",chartBg:"rgba(0,0,0,0.02)",barLabel:"#334155"}
+};
+const UB="#005bbb",UG="#eab308",RR="#dc2626";
+
+// ========== CHART COMPONENTS (pure CSS/HTML) ==========
+function BarChartV({data,keys,colors,labels,height=300,title,source,T,normalizeByCategory=false}){
+  const values=data.flatMap(d=>keys.map(k=>Number(d[k])||0));
+  const rawMax=Math.max(1,...values);
+  const niceMax=normalizeByCategory?100:Math.ceil(rawMax/40)*40;
+  const ticks=normalizeByCategory?[0,25,50,75,100]:[0,.25,.5,.75,1].map(n=>Math.round(n*niceMax));
+  const W=760,H=320,L=58,R=18,TOP=26,B=48;
+  const PW=W-L-R,PH=H-TOP-B;
+  const groupW=PW/data.length;
+  const barW=Math.min(34,(groupW*0.7)/keys.length);
+  const fmt=v=>v>=1000?(v/1000).toFixed(v%1000===0?0:1)+"K":v;
+  return(<div style={{marginBottom:22}}>
+    {title&&<div style={{fontSize:15,fontWeight:800,color:T.acc,marginBottom:10}}>{title}</div>}
+    <div style={{maxWidth:780,margin:"0 auto",background:T.chartBg,borderRadius:8,border:`1px solid ${T.cb}`,padding:"8px 10px"}}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
+        {ticks.map((tick,i)=>{
+          const y=TOP+PH-(i/(ticks.length-1))*PH;
+          return <g key={i}>
+            <line x1={L} y1={y} x2={W-R} y2={y} stroke={T.cb} strokeWidth="1" strokeDasharray="5 5"/>
+            <text x={L-10} y={y+4} textAnchor="end" fontSize="12" fill={T.tx2}>{tick}</text>
+          </g>
+        })}
+        <line x1={L} y1={TOP} x2={L} y2={TOP+PH} stroke={T.tx3} strokeWidth="1.2"/>
+        <line x1={L} y1={TOP+PH} x2={W-R} y2={TOP+PH} stroke={T.tx3} strokeWidth="1.2"/>
+        {data.map((d,i)=>{
+          const categoryMax=Math.max(1,...keys.map(k=>Number(d[k])||0));
+          const center=L+groupW*i+groupW/2;
+          return <g key={i}>
+            {keys.map((k,ki)=>{
+              const value=Number(d[k])||0;
+              const pct=normalizeByCategory?(value/categoryMax)*100:value;
+              const h=(pct/niceMax)*PH;
+              const x=center-(keys.length*barW+(keys.length-1)*5)/2+ki*(barW+5);
+              const y=TOP+PH-h;
+              return <g key={ki}>
+                <rect className="bar-v" x={x} y={y} width={barW} height={Math.max(2,h)} rx="4" fill={colors[ki]}/>
+                <text x={x+barW/2} y={Math.max(15,y-7)} textAnchor="middle" fontSize="11" fontWeight="700" fill={T.barLabel}>{fmt(value)}</text>
+              </g>
+            })}
+            <text x={center} y={H-19} textAnchor="middle" fontSize="12" fill={T.tx2}>{d.label}</text>
+          </g>
+        })}
+      </svg>
+    </div>
+    <div style={{display:"flex",gap:18,justifyContent:"center",flexWrap:"wrap",marginTop:8}}>
+      {labels.map((l,i)=><span key={i} style={{fontSize:11,color:T.tx2,display:"flex",alignItems:"center",gap:5}}><span style={{width:11,height:11,background:colors[i],borderRadius:2,display:"inline-block"}}/>{l}</span>)}
+    </div>
+    {normalizeByCategory&&<p style={{fontSize:12,color:T.tx3,textAlign:"center",marginTop:5}}>Escala normalizada por categoría; las cifras reales aparecen sobre cada barra.</p>}
+    {source&&<p style={{fontSize:12,color:T.tx3,textAlign:"center",marginTop:6}}>{source}</p>}
+  </div>)
+}
+
+function BarChartH({data,color,maxVal,title,source,T,highlight}){
+  const mx=maxVal||Math.max(...data.map(d=>d.v));
+  return(<div style={{marginBottom:16}}>
+    {title&&<div style={{fontSize:12,fontWeight:700,color:T.acc,marginBottom:8}}>{title}</div>}
+    <div style={{background:T.chartBg,borderRadius:6,border:`1px solid ${T.cb}`,padding:"10px 12px"}}>
+      {data.map((d,i)=>(
+        <div key={i} style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
+          <span style={{fontSize:10,color:d.label===(highlight||"")?T.acc:T.tx2,width:70,textAlign:"right",fontWeight:d.label===highlight?700:400,flexShrink:0}}>{d.label}</span>
+          <div style={{flex:1,height:18,background:T.ta,borderRadius:3,overflow:"hidden"}}>
+            <div className="bar-h" style={{height:"100%",width:`${(d.v/mx)*100}%`,background:d.color||color,borderRadius:3,animationDelay:`${i*0.06}s`}}/>
+          </div>
+          <span style={{fontSize:10,fontWeight:700,color:d.label===highlight?T.acc:T.tx,width:40,flexShrink:0}}>{d.v}%</span>
+        </div>
+      ))}
+    </div>
+    {source&&<p style={{fontSize:8,color:T.tx3,textAlign:"center",marginTop:4}}>{source}</p>}
+  </div>)
+}
+
+function AreaChartCSS({data,color,height=300,title,source,T}){
+  const vals=data.map(d=>Number(d.v)||0);
+  const rawMax=Math.max(1,...vals);
+  const niceMax=rawMax<=1000?Math.ceil(rawMax/250)*250:Math.ceil(rawMax/1000)*1000;
+  const ticks=[0,.25,.5,.75,1].map(n=>Math.round(n*niceMax));
+  const W=760,H=320,L=62,R=20,TOP=26,B=48;
+  const PW=W-L-R,PH=H-TOP-B;
+  const points=data.map((d,i)=>{
+    const x=data.length===1?L+PW/2:L+(i/(data.length-1))*PW;
+    const y=TOP+PH-((Number(d.v)||0)/niceMax)*PH;
+    return{x,y,v:Number(d.v)||0,label:d.label};
+  });
+  const areaPoints=`${L},${TOP+PH} ${points.map(p=>`${p.x},${p.y}`).join(" ")} ${W-R},${TOP+PH}`;
+  const fmt=v=>v>=1000?(v/1000).toFixed(v%1000===0?0:1)+"K":v<10?v.toFixed(1):v;
+  return(<div style={{marginBottom:24}}>
+    {title&&<div style={{fontSize:15,fontWeight:800,color:T.acc,marginBottom:10}}>{title}</div>}
+    <div style={{maxWidth:780,margin:"0 auto",background:T.chartBg,borderRadius:8,border:`1px solid ${T.cb}`,padding:"8px 10px"}}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
+        {ticks.map((tick,i)=>{
+          const y=TOP+PH-(i/(ticks.length-1))*PH;
+          return <g key={i}>
+            <line x1={L} y1={y} x2={W-R} y2={y} stroke={T.cb} strokeWidth="1" strokeDasharray="5 5"/>
+            <text x={L-10} y={y+4} textAnchor="end" fontSize="12" fill={T.tx2}>{tick}</text>
+          </g>
+        })}
+        <line x1={L} y1={TOP} x2={L} y2={TOP+PH} stroke={T.tx3} strokeWidth="1.2"/>
+        <line x1={L} y1={TOP+PH} x2={W-R} y2={TOP+PH} stroke={T.tx3} strokeWidth="1.2"/>
+        <polygon points={areaPoints} fill={color} fillOpacity="0.16"/>
+        <polyline points={points.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke={color} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round"/>
+        {points.map((p,i)=><g key={i}>
+          <circle cx={p.x} cy={p.y} r="7" fill={color} stroke={T.bg2} strokeWidth="3"/>
+          <text x={p.x} y={Math.max(16,p.y-13)} textAnchor="middle" fontSize="12" fill={T.barLabel} fontWeight="800">{fmt(p.v)}</text>
+          <text x={p.x} y={H-19} textAnchor="middle" fontSize="12" fill={T.tx2}>{p.label}</text>
+        </g>)}
+      </svg>
+    </div>
+    {source&&<p style={{fontSize:12,color:T.tx3,textAlign:"center",marginTop:7}}>{source}</p>}
+  </div>)
+}
+
+function GroupedBarChartH({data,keys,colors,labels,title,source,T}){
+  const rawMax=Math.max(1,...data.flatMap(d=>keys.map(k=>Number(d[k])||0)));
+  const niceMax=Math.ceil(rawMax/500)*500;
+  const ticks=[0,.25,.5,.75,1].map(n=>Math.round(n*niceMax));
+  const W=760,L=105,R=28,TOP=30,B=42,rowH=50,H=TOP+B+data.length*rowH;
+  const PW=W-L-R;
+  return(<div style={{marginBottom:24}}>
+    {title&&<div style={{fontSize:15,fontWeight:800,color:T.acc,marginBottom:10}}>{title}</div>}
+    <div style={{maxWidth:780,margin:"0 auto",background:T.chartBg,borderRadius:8,border:`1px solid ${T.cb}`,padding:"8px 10px"}}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
+        {ticks.map((tick,i)=>{
+          const x=L+(i/(ticks.length-1))*PW;
+          return <g key={i}>
+            <line x1={x} y1={TOP} x2={x} y2={H-B} stroke={T.cb} strokeWidth="1" strokeDasharray="5 5"/>
+            <text x={x} y={H-16} textAnchor="middle" fontSize="12" fill={T.tx2}>{tick}</text>
+          </g>
+        })}
+        <line x1={L} y1={TOP} x2={L} y2={H-B} stroke={T.tx3} strokeWidth="1.2"/>
+        <line x1={L} y1={H-B} x2={W-R} y2={H-B} stroke={T.tx3} strokeWidth="1.2"/>
+        {data.map((d,i)=>{
+          const cy=TOP+i*rowH+rowH/2;
+          return <g key={i}>
+            <text x={L-12} y={cy+4} textAnchor="end" fontSize="12" fill={T.tx2}>{d.label}</text>
+            {keys.map((k,ki)=>{
+              const value=Number(d[k])||0;
+              const bw=(value/niceMax)*PW;
+              const y=cy-16+ki*18;
+              return <g key={ki}>
+                <rect className="bar-h" x={L} y={y} width={Math.max(2,bw)} height="14" rx="3" fill={colors[ki]}/>
+                <text x={Math.min(W-R-4,L+bw+7)} y={y+11} fontSize="10" fill={T.barLabel} fontWeight="700">{value}</text>
+              </g>
+            })}
+          </g>
+        })}
+      </svg>
+    </div>
+    <div style={{display:"flex",gap:18,justifyContent:"center",flexWrap:"wrap",marginTop:8}}>
+      {labels.map((l,i)=><span key={i} style={{fontSize:11,color:T.tx2,display:"flex",alignItems:"center",gap:5}}><span style={{width:11,height:11,background:colors[i],borderRadius:2,display:"inline-block"}}/>{l}</span>)}
+    </div>
+    {source&&<p style={{fontSize:12,color:T.tx3,textAlign:"center",marginTop:7}}>{source}</p>}
+  </div>)
+}
+
+function DonutChart({data,title,source,T}){
+  const total=data.reduce((a,d)=>a+(Number(d.v)||0),0);
+  let acc=0;
+  const stops=data.map(d=>{
+    const start=(acc/total)*100;
+    acc+=Number(d.v)||0;
+    const end=(acc/total)*100;
+    return`${d.c} ${start}% ${end}%`;
+  }).join(",");
+  return(<div style={{marginBottom:18}}>
+    {title&&<div style={{fontSize:12,fontWeight:700,color:T.acc,marginBottom:8}}>{title}</div>}
+    <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:20,background:T.chartBg,borderRadius:6,border:`1px solid ${T.cb}`,padding:16}}>
+      <div style={{width:160,height:160,borderRadius:"50%",background:`conic-gradient(${stops})`,position:"relative",flexShrink:0}}>
+        <div style={{position:"absolute",inset:25,borderRadius:"50%",background:T.bg2,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",boxShadow:`0 0 0 1px ${T.cb}`}}>
+          <span style={{fontSize:15,fontWeight:800,color:T.tx}}>€{total.toFixed(1)}B</span>
+          <span style={{fontSize:12,color:T.tx3}}>Total</span>
+        </div>
+      </div>
+      <div style={{display:"flex",flexDirection:"column",gap:5,minWidth:180}}>
+        {data.map((d,i)=><div key={i} style={{display:"grid",gridTemplateColumns:"12px 1fr auto auto",alignItems:"center",gap:6,fontSize:10}}>
+          <span style={{width:10,height:10,background:d.c,borderRadius:2}}/>
+          <span style={{color:T.tx2}}>{d.n}</span>
+          <span style={{fontWeight:700,color:T.tx}}>€{d.v}B</span>
+          <span style={{color:T.tx3,fontSize:9}}>({((d.v/total)*100).toFixed(0)}%)</span>
+        </div>)}
+      </div>
+    </div>
+    {source&&<p style={{fontSize:8,color:T.tx3,textAlign:"center",marginTop:4}}>{source}</p>}
+  </div>)
+}
+
+// ========== DATA ==========
+const recUkr=[
+  {id:1,n:"Innovación y Producción de Drones",cap:"V",pr:"Fuerza heterodoxa (Chi)",ci:"4.5M drones/año · 500 fabricantes",items:["De 10 fabricantes pre-invasión a más de 500 activos en 2025","Primera rama militar de drones del mundo creada en junio 2024","Dron crucero «Trembita» fabricado por solo $3,000 la unidad","96.3% de los drones utilizados son de manufactura nacional","Producción mensual alcanza las 200,000 unidades","Los FPV causan hasta el 60% de pérdidas de blindados rusos","Empresa Vyriy produce el 70% de componentes localmente"]},
+  {id:2,n:"Alianzas Estratégicas Occidentales",cap:"III, XI",pr:"Someter sin combatir; coaliciones",ci:"$200B+ en ayuda militar total",items:["Mayor coalición de apoyo militar de la historia moderna","EE.UU. lidera con €115,000 millones en asistencia militar","Alemania: €17,700 millones — segundo mayor donante","Reino Unido: €12,000 millones + Operación Interflex (51,000+ entrenados)","Instituciones UE: €40,000 millones adicionales","Sistemas de defensa aérea: Patriot, NASAMS, IRIS-T","Ataque de precisión: HIMARS, ATACMS, Storm Shadow/SCALP-EG","Tanques: Leopard 2, M1 Abrams, Challenger 2","Cazas F-16 incorporados desde 2024","«Modelo Danés» financia compras a industria de defensa ucraniana"]},
+  {id:3,n:"Capital Humano y Moral Nacional",cap:"I",pr:"Ley moral; voluntad del pueblo",ci:"880,000 efectivos (×4.5 desde 2022)",items:["Expansión de 196,600 a ~880,000 efectivos en tres años","Ley de movilización abril 2024: edad baja de 27 a 25 años","CRS (2026): «altos niveles de flexibilidad táctica y capacidad»","Ataque audaz con drones a bombarderos Tu-95 rusos (jun 2025)","Trincheras extensivas + FPV como artillería de precisión","La voluntad nacional: recurso intangible más poderoso"]},
+  {id:4,n:"Adaptación Tecnológica y Cibernética",cap:"XIII",pr:"Inteligencia; conocer al enemigo",ci:"80+ tipos de UAV · Fuerzas No Tripuladas",items:["Drones marinos Magura V5 expulsaron Flota del Mar Negro de Crimea","Operaciones ciber ofensivas HUR contra banca y gobierno ruso","Integración efectiva ciber-cinética (CSIS 2025)","Impresión 3D para 30% de componentes de drones","80+ tipos de UAV producidos localmente","Localización de componentes al 70% en empresas como Vyriy"]},
+  {id:5,n:"Resiliencia Económica y Financiera",cap:"II",pr:"Costos de guerra; logística sostenida",ci:"$84,100 millones · 27.2% del PBI",items:["7° mayor gastador militar mundial (SIPRI 2026)","27.2% del PBI destinado a defensa — mayor ratio del mundo","~60% del presupuesto estatal va a defensa y seguridad","Presupuesto 2026: ₴2.8 billones (~$66,000 millones)","₴775,000 millones para adquisición de drones nacionales","UE comprometió €45,000 millones para 2026","Modelo mixto nacional+aliados: único en historia militar"]},
+];
+const recRus=[
+  {id:1,n:"Capital Humano y Movilización",cap:"I",pr:"Cálculos; disciplina; tropas",ci:"30,000-40,000 reclutas/mes",items:["~640,000 tropas activas desplegadas en Ucrania","1.2 millones de bajas totales acumuladas (CSIS dic 2025)","275,000-325,000 fatalidades estimadas","390 soldados muertos por día promedio en 2025 (Carnegie)","14,000-20,000 soldados norcoreanos desplegados (oct 2024)","~6,000 bajas norcoreanas — tasa del 30-40%","Entrenamiento frecuentemente deficiente y apresurado (CRS)"]},
+  {id:2,n:"Capacidad Industrial de Defensa",cap:"II",pr:"Logística sostenida",ci:"Drones +117% interanual",items:["Producción de drones +117% interanual en abril 2026","Tanques T-90M: de ~100 a 250/año (+150%)","Misiles largo alcance: de ~800 a 2,500/año (+213%)","Drones Shahed: de ~2,000 a 50,000+/año (+2,400%)","Plan: 7.3 millones FPV en 2026","18 de 24 subsectores civiles en recesión","Producción de metales cayó -1.6% (sep 2025)"]},
+  {id:3,n:"Guerra Cibernética / Engaño",cap:"I, XIII",pr:"«Toda guerra se basa en el engaño»",ci:"650+ ciberataques documentados",items:["Grupos APT: Sandworm, Fancy Bear, Gamaredon (GRU/FSB)","650+ ciberataques contra infraestructura ucraniana","1,000+ ataques rastreados por CERT-UA en 2024","50,000+ drones Shahed lanzados en 2025 (5x vs 2024)","Campañas de desinformación efectivas en Sur Global","Sin efecto decisivo en campo de batalla"]},
+  {id:4,n:"Alianzas Estratégicas",cap:"III, XI",pr:"Coaliciones; multiplicar poder",ci:"Corea del Norte: $10,000+ millones",items:["NK: 14,000-20,000 tropas en zona de Kursk","12 millones de proyectiles 152mm de Corea del Norte","100+ misiles balísticos NK entregados","Irán: fábrica Alabuga — 25,000+ drones producidos","Bielorrusia: componentes electrónicos","China (indirecto): bienes de doble uso"]},
+  {id:5,n:"Recursos Económicos",cap:"II",pr:"Costos de guerra prolongada",ci:"$149,000 millones · 7.3% del PBI",items:["Gasto: de $66B (2021) a $149B (2024) — +126%","% PBI: de 4.1% a 7.3% (proyección 8% en 2026-2027)","Sector civil contrayéndose -1.1% interanual","18/24 subsectores manufactureros en recesión","Perú gasta 0.91% del PBI (14% del nivel ruso)","Sun Tzu: guerra prolongada agota recursos del Estado"]},
+];
+const FUENTES=[
+  {o:"Project Gutenberg",d:"Sun Tzu on the Art of War — traducción de Lionel Giles (1910)",u:"https://www.gutenberg.org/files/17405/17405-h/17405-h.htm"},
+  {o:"SIPRI",d:"Military Expenditure Database 2026",u:"https://www.sipri.org/databases/milex"},
+  {o:"CSIS",d:"Russia-Ukraine War in 10 Charts (Jun 2026)",u:"https://www.csis.org/analysis/russia-ukraine-war-10-charts"},
+  {o:"CSIS",d:"Russia's Battlefield Woes (Feb 2026)",u:"https://www.csis.org/analysis/russias-battlefield-woes-ukraine"},
+  {o:"Carnegie",d:"Does Russia Have Enough Soldiers? (Feb 2026)",u:"https://carnegieendowment.org/russia-eurasia/politika/2026/02/russia-internal-resources-war"},
+  {o:"CRS",d:"Ukrainian Military Performance IF12150",u:"https://www.congress.gov/crs-product/IF12150"},
+  {o:"CRS",d:"Russian Military Performance IF12606",u:"https://www.congress.gov/crs-product/IF12606"},
+  {o:"CFR",d:"Comparing Russian/Ukrainian Militaries",u:"https://www.cfr.org/in-brief/comparing-size-and-capabilities-russian-and-ukrainian-militaries"},
+  {o:"CFR",d:"North Korea Bolsters Russia's War",u:"https://www.cfr.org/articles/how-north-korea-has-bolstered-russias-war-ukraine"},
+  {o:"Georgetown",d:"Ukraine's Drone Industry",u:"https://gssr.georgetown.edu/the-forum/regions/eurasia/a-first-point-view-examining-ukraines-drone-industry/"},
+  {o:"Kiel Institute",d:"Ukraine Support Tracker (>$300B)",u:"https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/"},
+  {o:"Aviation Week",d:"Ukraine Eyes 7M Drones (2026)",u:"https://aviationweek.com/defense/supply-chain/ukraine-eyes-drone-production-topping-7-million-units"},
+  {o:"Kyiv Post",d:"Drone Production Tops 2.5M/Year",u:"https://www.kyivpost.com/post/46892"},
+  {o:"Defense Express",d:"Russian Arms Production Numbers",u:"https://en.defence-ua.com/analysis/ukrainian_intel_on_russian_arms_production_in_numbers-15755.html"},
+  {o:"FPA",d:"Sun Tzu's 7 Questions for Ukraine",u:"https://fpa.org/sun-tzus-seven-searching-questions-for-the-war-in-ukraine/"},
+  {o:"DTIC",d:"Russo-Ukrainian Conflict ×Sun Tzu",u:"https://apps.dtic.mil/sti/pdfs/AD1177204.pdf"},
+  {o:"Statista",d:"Western Military Aid to Ukraine",u:"https://www.statista.com/topics/10515/western-military-aid-to-ukraine/"},
+  {o:"MilitarySpend",d:"Ukraine $84B (27% GDP)",u:"https://militaryspend.org/country-profiles/ukraine"},
+  {o:"Moscow Times",d:"Defense Boom Peak? (Dec 2025)",u:"https://www.themoscowtimes.com/2025/12/26/a91555"},
+  {o:"OSW Poland",d:"Game of Drones: Ukraine UAVs",u:"https://www.osw.waw.pl/en/publikacje/osw-commentary/2025-10-14/game-drones"},
+];
+
+
+const DOCTRINA={
+  ukr:{
+    1:{
+      cap:"Capítulo V — Energía",
+      quote:"«En la batalla no hay más de dos métodos de ataque: el directo y el indirecto.»",
+      reading:"La producción masiva de drones convierte medios económicos y descentralizados en una fuerza indirecta capaz de compensar la inferioridad convencional. Ucrania combina el combate directo con innovación, sorpresa y adaptación tecnológica."
+    },
+    2:{
+      cap:"Capítulos III y XI — Estrategia y alianzas",
+      quote:"«En terreno de caminos convergentes, une tus manos con las de tus aliados.»",
+      reading:"La ayuda occidental funciona como multiplicador estratégico: entrenamiento, inteligencia, defensa aérea, municiones y financiamiento permiten sostener una capacidad que Ucrania no podría generar por sí sola."
+    },
+    3:{
+      cap:"Capítulo I — Planificación",
+      quote:"«La ley moral hace que el pueblo esté en completo acuerdo con sus gobernantes.»",
+      reading:"La cohesión nacional, la movilización y la voluntad de resistencia explican cómo el capital humano puede transformarse en persistencia militar, incluso frente a un adversario con mayor masa material."
+    },
+    4:{
+      cap:"Capítulo XIII — Uso de espías",
+      quote:"«El conocimiento de las disposiciones del enemigo solo puede obtenerse de otros hombres.»",
+      reading:"La inteligencia contemporánea amplía esa idea mediante satélites, ciberoperaciones, sensores, reconocimiento con drones y cooperación aliada para localizar objetivos y anticipar movimientos."
+    },
+    5:{
+      cap:"Capítulo II — Conducción de la guerra",
+      quote:"«No existe ejemplo de un país que se haya beneficiado de una guerra prolongada.»",
+      reading:"El elevado porcentaje del PBI dedicado a defensa confirma el costo estructural de sostener la guerra. La resiliencia ucraniana depende de combinar recursos nacionales con financiamiento y producción de sus aliados."
+    }
+  },
+  rus:{
+    1:{
+      cap:"Capítulo I — Planificación",
+      quote:"«La ley moral hace que el pueblo esté en completo acuerdo con sus gobernantes.»",
+      reading:"La movilización rusa aporta volumen, pero Sun Tzu advierte que la cantidad no sustituye la cohesión, el adiestramiento ni la conducción. Las pérdidas elevadas muestran el costo de emplear masa humana sin una ventaja decisiva."
+    },
+    2:{
+      cap:"Capítulo II — Conducción de la guerra",
+      quote:"«El combatiente hábil no recluta una segunda vez ni carga sus carros más de dos veces.»",
+      reading:"La expansión industrial rusa busca garantizar reposición continua de drones, misiles y vehículos. Su fortaleza radica en sostener el flujo logístico, aunque la militarización prolongada presiona al sector civil."
+    },
+    3:{
+      cap:"Capítulos I y XIII — Engaño e inteligencia",
+      quote:"«Toda guerra se basa en el engaño.»",
+      reading:"Las operaciones cibernéticas, la desinformación y el ocultamiento de intenciones trasladan el engaño al dominio digital. Sin embargo, su valor estratégico depende de producir efectos verificables sobre decisiones y operaciones enemigas."
+    },
+    4:{
+      cap:"Capítulos III y XI — Coaliciones",
+      quote:"«En terreno de caminos convergentes, une tus manos con las de tus aliados.»",
+      reading:"La cooperación con Corea del Norte, Irán y Bielorrusia permite complementar tropas, proyectiles, drones y componentes. Es una aplicación contemporánea del principio de ampliar el poder mediante socios externos."
+    },
+    5:{
+      cap:"Capítulo II — Conducción de la guerra",
+      quote:"«No existe ejemplo de un país que se haya beneficiado de una guerra prolongada.»",
+      reading:"El aumento sostenido del gasto militar fortalece la capacidad bélica inmediata, pero también reduce recursos disponibles para sectores civiles. Sun Tzu presenta precisamente esa erosión como uno de los riesgos centrales de la prolongación."
+    }
+  }
+};
+
+// ========== COMPONENTS ==========
+function Stat({v,l,s,color,T}){return(
+  <div style={{background:T.card,border:`1px solid ${color}22`,borderRadius:8,padding:"12px 8px",textAlign:"center",flex:"1 1 120px",minWidth:110}}>
+    <div style={{fontSize:26,fontWeight:900,color,lineHeight:1}}>{v}</div>
+    <div style={{fontSize:11,color:T.tx2,marginTop:3,fontWeight:700,textTransform:"uppercase",letterSpacing:.5}}>{l}</div>
+    {s&&<div style={{fontSize:10,color:T.tx3,marginTop:1}}>{s}</div>}
+  </div>
+)}
+
+function RCard({r,color,T,country}){const[open,setOpen]=useState(false);const doc=DOCTRINA[country][r.id];return(
+  <div onClick={()=>setOpen(!open)} style={{background:T.card,border:`1px solid ${T.cb}`,borderLeft:`4px solid ${color}`,borderRadius:8,padding:"14px 16px",marginBottom:10,cursor:"pointer"}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
+      <div><div style={{fontSize:17,fontWeight:800,color}}>{r.id}. {r.n}</div>
+      <div style={{fontSize:12,color:T.tx3,marginTop:3}}>Cap. {r.cap} — <em>{r.pr}</em></div></div>
+      <span style={{fontSize:16,color:open?color:T.tx3,transform:open?"rotate(180deg)":"none",transition:"transform .2s",flexShrink:0}}>▼</span>
+    </div>
+    <div style={{fontSize:20,fontWeight:900,color,margin:"7px 0 3px"}}>{r.ci}</div>
+    {open&&<div className="doctrine-layout" onClick={e=>e.stopPropagation()}>
+      <ul style={{margin:0,padding:0,listStyle:"none"}}>
+        {r.items.map((it,i)=><li key={i} style={{fontSize:14,color:T.tx,lineHeight:1.6,marginBottom:7,paddingLeft:16,position:"relative"}}>
+          <span style={{position:"absolute",left:0,top:6,color,fontSize:8}}>●</span>{it}
+        </li>)}
+      </ul>
+      <aside className="doctrine-box" style={{background:T.ag,border:`1px solid ${color}35`}}>
+        <div className="doctrine-title" style={{color}}>📜 Cita doctrinal</div>
+        <div className="doctrine-quote" style={{color:T.tx}}>{doc.quote}</div>
+        <div className="doctrine-title" style={{color}}>Aplicación contemporánea</div>
+        <div className="doctrine-reading" style={{color:T.tx2}}>{doc.reading}</div>
+        <div className="doctrine-source" style={{color:T.tx3}}>{doc.cap} · Traducción propia basada en Lionel Giles</div>
+      </aside>
+    </div>}
+  </div>
+)}
+
+// ========== LANDING ==========
+function Landing({onEnter,T,onToggle,mode}){const[s,setS]=useState(false);useEffect(()=>{setTimeout(()=>setS(true),100)},[]);
+return(<div style={{minHeight:"100vh",background:T===TH.dark?"radial-gradient(ellipse at 20% 50%,#1a2744,#0a0e17 55%,#050709)":"radial-gradient(ellipse at 20% 50%,#e8edf5,#f3f4f6 55%,#fff)",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",padding:20,position:"relative",overflow:"hidden",opacity:s?1:0,transition:"opacity .8s"}}>
+  <button className="theme-toggle-landing" onClick={onToggle} style={{background:T.nav,border:`1px solid ${T.cb}`,color:T.tx,boxShadow:`0 8px 28px ${T.ag}`}}>
+    {mode==="dark"?"☀️ Tema claro":"🌙 Tema oscuro"}
+  </button>
+  <div className="war-lines" style={{color:T.acc}}/>
+  <div className="war-shadow war-radar" style={{color:T.acc}}>
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="48" stroke="currentColor" strokeWidth="2"/>
+      <circle cx="60" cy="60" r="30" stroke="currentColor" strokeWidth="1.5"/>
+      <path d="M60 60 L98 35" stroke="currentColor" strokeWidth="3"/>
+      <circle cx="60" cy="60" r="4" fill="currentColor"/>
+      <path d="M60 12V108M12 60H108" stroke="currentColor" strokeWidth="1"/>
+    </svg>
+  </div>
+  <div className="war-shadow war-jet" style={{color:T.acc}}>
+    <svg viewBox="0 0 240 120">
+      <path fill="currentColor" d="M8 63l87-15 43-34 16 2-18 34 82 13 14 8-15 7-82 2 16 28-15 2-42-28-87-10z"/>
+    </svg>
+  </div>
+  <div className="war-shadow war-tank" style={{color:T.acc}}>
+    <svg viewBox="0 0 240 120">
+      <path fill="currentColor" d="M24 72h150l24 16H40z"/>
+      <rect x="62" y="46" width="86" height="26" rx="5" fill="currentColor"/>
+      <rect x="106" y="34" width="40" height="18" rx="4" fill="currentColor"/>
+      <rect x="141" y="38" width="75" height="7" rx="3" fill="currentColor"/>
+      <circle cx="62" cy="92" r="15" fill="currentColor"/>
+      <circle cx="105" cy="92" r="15" fill="currentColor"/>
+      <circle cx="148" cy="92" r="15" fill="currentColor"/>
+      <circle cx="190" cy="92" r="15" fill="currentColor"/>
+    </svg>
+  </div>
+  <div className="war-shadow war-drone" style={{color:T.acc}}>
+    <svg viewBox="0 0 160 90">
+      <rect x="70" y="34" width="20" height="24" rx="4" fill="currentColor"/>
+      <path d="M80 34L48 17M80 34l32-17M80 58L48 75M80 58l32 17" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
+      <circle cx="42" cy="14" r="11" stroke="currentColor" strokeWidth="4"/>
+      <circle cx="118" cy="14" r="11" stroke="currentColor" strokeWidth="4"/>
+      <circle cx="42" cy="78" r="11" stroke="currentColor" strokeWidth="4"/>
+      <circle cx="118" cy="78" r="11" stroke="currentColor" strokeWidth="4"/>
+    </svg>
+  </div>
+  {[[20,20,"top","left"],[20,null,"top","right"],[null,20,"bottom","left"],[null,null,"bottom","right"]].map(([t,l,v,h],i)=>
+    <div key={i} style={{position:"absolute",[v]:20,[h]:20,width:28,height:28,[`border${v==="top"?"Top":"Bottom"}`]:`2px solid ${T.corner}`,[`border${h==="left"?"Left":"Right"}`]:`2px solid ${T.corner}`}}/>
+  )}
+  <div style={{position:"relative",zIndex:2,textAlign:"center",maxWidth:900,width:"100%"}}>
+    <div style={{fontSize:"clamp(12px,1.5vw,17px)",color:T.acc,fontWeight:700,textTransform:"uppercase",letterSpacing:3,marginBottom:3}}>Fuerza Aérea del Perú</div>
+    <div style={{fontSize:"clamp(12px,1.4vw,16px)",color:T.tx2,letterSpacing:1.2,marginBottom:16}}>II PROGRAMA TÉCNICO DOCTRINARIO ADMINISTRATIVO NIVEL INICIAL</div>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,margin:"12px 0"}}>
+      <div style={{height:1,width:50,background:`linear-gradient(to right,transparent,${T.acc})`}}/><div style={{width:5,height:5,border:`1px solid ${T.acc}`,transform:"rotate(45deg)"}}/><div style={{height:1,width:50,background:`linear-gradient(to left,transparent,${T.acc})`}}/>
+    </div>
+    <div style={{fontSize:"clamp(11px,1.2vw,14px)",color:T.tx3,textTransform:"uppercase",letterSpacing:2,marginBottom:3}}>Asignatura</div>
+    <div style={{fontSize:"clamp(15px,1.8vw,20px)",color:T.tx,fontWeight:600,marginBottom:16}}>GESTIÓN DE RECURSOS EN EL SECTOR DEFENSA</div>
+    <h1 style={{fontSize:"clamp(30px,5vw,52px)",fontWeight:800,color:T.hd,margin:"0 0 5px",lineHeight:1.15}}>RECURSOS PARA LA DEFENSA</h1>
+    <h1 style={{fontSize:"clamp(26px,4.5vw,46px)",fontWeight:800,color:T.acc,margin:"0 0 6px",lineHeight:1.15}}>IDENTIFICADOS POR SUN TZU</h1>
+    <div style={{fontSize:"clamp(14px,2vw,20px)",color:T.tx2,marginBottom:5}}>En El Arte de la Guerra y su aplicación en la</div>
+    <div style={{fontSize:"clamp(22px,3.5vw,36px)",fontWeight:700,marginBottom:18}}>
+      <span style={{color:UB}}>GUERRA</span>{" "}<span style={{color:RR}}>RUSIA</span>{" / "}<span style={{color:UG}}>UCRANIA</span>
+    </div>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,margin:"12px 0"}}>
+      <div style={{height:1,width:70,background:`linear-gradient(to right,transparent,${T.acc}50)`}}/><div style={{width:3,height:3,background:T.acc,borderRadius:"50%"}}/><div style={{height:1,width:70,background:`linear-gradient(to left,transparent,${T.acc}50)`}}/>
+    </div>
+    <div className="landing-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"8px 22px",textAlign:"left",margin:"14px auto",maxWidth:620,fontSize:"clamp(12px,1.3vw,16px)"}}>
+      <div><span style={{color:T.acc,fontSize:11,textTransform:"uppercase",fontWeight:800,letterSpacing:1}}>Aula</span><br/><span style={{color:T.tx,fontWeight:800,fontSize:"clamp(14px,1.5vw,18px)"}}>Aula "A" / Grupo 05</span></div>
+      <div><span style={{color:T.acc,fontSize:11,textTransform:"uppercase",fontWeight:800,letterSpacing:1}}>Docente</span><br/><span style={{color:T.tx,fontWeight:800,fontSize:"clamp(14px,1.5vw,18px)",lineHeight:1.35}}>DPA.FAP Barandiarán Ibáñez José Jorge Alfonso</span></div>
+    </div>
+    <div style={{margin:"12px auto",maxWidth:620,textAlign:"left"}}>
+      <div style={{color:T.acc,fontSize:12,textTransform:"uppercase",marginBottom:7,letterSpacing:1.4,fontWeight:800}}>Discentes</div>
+      <div className="landing-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"5px 18px",fontSize:"clamp(11px,1.2vw,15px)",color:T.tx2}}>
+        {["TC3. FAP Murillo Huaman Mirian","TC3. FAP Portal Sunción Jeferson","TC3. FAP Sanchez Klauer Lucy","TC3. FAP Piscoya Figueroa Ricardo","TC3. FAP Galarza Vicuña Melisa"].map((n,i)=><span key={i} style={{fontWeight:700,lineHeight:1.45,color:T.tx}}>{n}</span>)}
+      </div>
+    </div>
+    <button onClick={onEnter} style={{marginTop:22,background:`linear-gradient(135deg,${T.acc},${T===TH.dark?"#b8942f":"#7a5f0a"})`,color:T.bt,border:"none",padding:"12px 40px",borderRadius:6,fontSize:12,fontWeight:800,cursor:"pointer",textTransform:"uppercase",letterSpacing:2,boxShadow:`0 0 25px ${T.ag}`,transition:"all .3s"}}
+      onMouseOver={e=>{e.target.style.transform="translateY(-2px)"}} onMouseOut={e=>{e.target.style.transform="translateY(0)"}}>
+      ⚔ Ingresar al Análisis
+    </button>
+    <div style={{fontSize:10,color:T.tx3,marginTop:10}}>Lima — Perú · 2025</div>
+  </div>
+</div>)}
+
+// ========== MAIN ==========
+function App(){
+  const[page,setPage]=useState("landing");
+  const[tab,setTab]=useState("overview");
+  const[mode,setMode]=useState("dark");
+  const T=TH[mode];
+  const tabs=[{id:"overview",l:"Vista General"},{id:"ukr",l:"🇺🇦 Ucrania"},{id:"rus",l:"🇷🇺 Rusia"},{id:"compare",l:"Comparativo"},{id:"sources",l:"Fuentes"}];
+
+  if(page==="landing") return <Landing onEnter={()=>setPage("d")} T={T} mode={mode} onToggle={()=>setMode(mode==="dark"?"light":"dark")}/>;
+
+  return(<div className="analysis-shell" style={{background:T.bg,color:T.tx,minHeight:"100vh",transition:"background .3s,color .3s"}}>
+    <div style={{background:T.nav,padding:"8px 14px",borderBottom:`1px solid ${T.acc}20`,position:"sticky",top:0,zIndex:100,backdropFilter:"blur(12px)"}}>
+      <div style={{maxWidth:1100,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:4}}>
+        <div style={{display:"flex",alignItems:"center",gap:6}}>
+          <span onClick={()=>setPage("landing")} style={{cursor:"pointer",fontSize:14,fontWeight:800,color:T.acc,letterSpacing:1}}>⚔ SUN TZU</span>
+          <button onClick={()=>setMode(mode==="dark"?"light":"dark")} style={{background:T.card,border:`1px solid ${T.cb}`,borderRadius:16,padding:"6px 11px",fontSize:12,cursor:"pointer",color:T.tx2}}>
+            {mode==="dark"?"☀️ Claro":"🌙 Oscuro"}
+          </button>
+        </div>
+        <div style={{display:"flex",gap:0,overflowX:"auto"}}>
+          {tabs.map(t=><button key={t.id} onClick={()=>setTab(t.id)} style={{background:"none",border:"none",color:tab===t.id?T.acc:T.tx3,padding:"10px 13px",fontSize:13,fontWeight:tab===t.id?700:400,cursor:"pointer",borderBottom:tab===t.id?`2px solid ${T.acc}`:"2px solid transparent",whiteSpace:"nowrap"}}>{t.l}</button>)}
+        </div>
+      </div>
+    </div>
+
+    <div style={{maxWidth:1100,margin:"0 auto",padding:"16px 14px 50px"}}>
+
+    {tab==="overview"&&<div className="fu">
+      <h2 style={{fontSize:16,color:T.hd,margin:"0 0 4px"}}>El Arte de la Guerra en el Siglo XXI</h2>
+      <p style={{fontSize:11,color:T.tx2,lineHeight:1.6,margin:"0 0 16px"}}>Sun Tzu: «toda guerra se basa en el engaño» y «la máxima habilidad consiste en someter al enemigo sin combatir». Análisis de los recursos clave de cada país vinculados a El Arte de la Guerra.</p>
+      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:20}}>
+        <Stat v="$84.1B" l="Gasto Ucrania" s="27.2% PBI · 7° mundial" color={UB} T={T}/>
+        <Stat v="$155B" l="Gasto Rusia" s="7.3% PBI" color={RR} T={T}/>
+        <Stat v="4.5M" l="Drones UKR/año" s="500 fabricantes" color={UG} T={T}/>
+        <Stat v="1.2M" l="Bajas Rusia" s="275-325K muertos" color="#e74c3c" T={T}/>
+        <Stat v="880K" l="Efectivos UKR" s="×4.5 desde 2022" color="#3498db" T={T}/>
+        <Stat v="$200B+" l="Ayuda occidental" s="50+ países" color="#27ae60" T={T}/>
+      </div>
+      <BarChartV data={[{label:"2021",r:66,u:6.9},{label:"2022",r:86,u:41},{label:"2023",r:109,u:65},{label:"2024",r:149,u:65},{label:"2025",r:155,u:84.1}]}
+        keys={["r","u"]} colors={[RR,UB]} labels={["Rusia","Ucrania"]} height={200}
+        title="Gasto de Defensa: Rusia vs Ucrania (USD miles de millones)" source="Fuentes: SIPRI (2025/2026), CFR (2025), CRS (2026)" T={T}/>
+      <div style={{background:T.ag,border:`1px solid ${T.acc}20`,borderRadius:8,padding:12,marginTop:14}}>
+        <div style={{fontSize:10,fontWeight:700,color:T.acc,marginBottom:3}}>💡 Dato clave</div>
+        <p style={{fontSize:10,color:T.tx2,margin:0,lineHeight:1.5}}>Perú: 0.91% del PBI en defensa = 14% del nivel ruso y 3.3% del esfuerzo ucraniano. Los recursos para la defensa son asignados por la Nación, no por un gobierno.</p>
+      </div>
+    </div>}
+
+    {tab==="ukr"&&<div className="fu">
+      <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:10}}>
+        <div style={{width:24,height:14,background:`linear-gradient(to bottom,${UB} 50%,${UG} 50%)`,borderRadius:2}}/>
+        <h2 style={{fontSize:15,color:T.hd,margin:0}}>Ucrania — 5 Recursos según Sun Tzu</h2>
+      </div>
+      <p style={{fontSize:10,color:T.tx3,marginBottom:10}}>Clic en cada recurso para expandir los datos.</p>
+      {recUkr.map(r=><RCard key={r.id} r={r} color={UB} T={T} country="ukr"/>)}
+      <AreaChartCSS data={[{label:"2022",v:5},{label:"2023",v:300},{label:"2024",v:2200},{label:"2025",v:4500},{label:"2026p",v:7000}]}
+        color={UB} title="Producción de Drones (miles/año)" source="Bloomberg (2025), Georgetown GSSR, Aviation Week (2026)" T={T}/>
+      <AreaChartCSS data={[{label:"Pre-inv.",v:196.6},{label:"Jul 22",v:700},{label:"Sep 23",v:800},{label:"2025",v:880}]}
+        color="#3498db" title="Efectivos Militares (miles)" source="IISS (2025), MilitarySpend.org (2026)" T={T}/>
+      <DonutChart data={[{n:"EE.UU.",v:115,c:"#2563eb"},{n:"Alemania",v:17.7,c:"#555"},{n:"UK",v:12,c:"#dc2626"},{n:"UE Inst.",v:40,c:"#d97706"},{n:"Otros UE",v:30,c:"#16a34a"},{n:"Otros",v:15,c:"#ea580c"}]}
+        title="Ayuda Militar Occidental (€ miles de millones)" source="Kiel Institute (2025), Statista (2025)" T={T}/>
+    </div>}
+
+    {tab==="rus"&&<div className="fu">
+      <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:10}}>
+        <div style={{width:24,height:14,background:`linear-gradient(to bottom,#fff 33%,#3498db 33%,#3498db 66%,${RR} 66%)`,borderRadius:2}}/>
+        <h2 style={{fontSize:15,color:T.hd,margin:0}}>Rusia — 5 Recursos según Sun Tzu</h2>
+      </div>
+      <p style={{fontSize:10,color:T.tx3,marginBottom:10}}>Clic en cada recurso para expandir los datos.</p>
+      {recRus.map(r=><RCard key={r.id} r={r} color={RR} T={T} country="rus"/>)}
+      <AreaChartCSS data={[{label:"Jun 22",v:50},{label:"Dic 22",v:150},{label:"Jun 23",v:300},{label:"Dic 23",v:450},{label:"Jun 24",v:600},{label:"Dic 24",v:800},{label:"Jun 25",v:1000},{label:"Dic 25",v:1200}]}
+        color={RR} title="Bajas Acumuladas de Rusia (miles)" source="CSIS (2026), Carnegie Endowment (2026)" T={T}/>
+      <GroupedBarChartH data={[{label:"Tanques",a:100,b:250},{label:"VCI/VBC",a:400,b:1100},{label:"Artillería",a:150,b:365},{label:"Misiles",a:800,b:2500},{label:"Aeronaves",a:30,b:57}]}
+        keys={["a","b"]} colors={["#666",RR]} labels={["2022","2025"]}
+        title="Producción Militar: 2022 vs 2025" source="Defense Express (2025), CRS (2026)" T={T}/>
+      <BarChartV data={[{label:"Oct 24",d:11,b:0},{label:"Ene 25",d:14,b:3},{label:"Sep 25",d:15,b:3},{label:"Feb 26",d:20,b:6}]}
+        keys={["d","b"]} colors={["#1a2744",RR]} labels={["Desplegados (miles)","Bajas (miles)"]} height={160}
+        title="Tropas Norcoreanas: Despliegue vs Bajas" source="CFR (2025), NIS Corea del Sur (2026)" T={T}/>
+    </div>}
+
+    {tab==="compare"&&<div className="fu">
+      <h2 style={{fontSize:15,color:T.hd,margin:"0 0 10px"}}>Comparativo Rusia vs Ucrania</h2>
+      <div style={{overflowX:"auto"}}>
+        <table className="compare-table" style={{width:"100%",borderCollapse:"collapse",minWidth:560}}>
+          <thead><tr style={{background:"#1a2744"}}>
+            <th style={{padding:"7px 8px",color:"#fff",textAlign:"left"}}>Indicador</th>
+            <th style={{padding:"7px 8px",color:UG,textAlign:"center"}}>🇺🇦 Ucrania</th>
+            <th style={{padding:"7px 8px",color:"#ff6b6b",textAlign:"center"}}>🇷🇺 Rusia</th>
+            <th style={{padding:"7px 8px",color:"#ccc",textAlign:"center"}}>Ventaja</th>
+          </tr></thead>
+          <tbody>
+            {[["Gasto 2025","$84.1B","$155B","Rusia (1.8x)"],["% PBI","27.2%","7.3%","Ucrania (esfuerzo)"],["Efectivos","~880K","~640K en UKR","Ucrania"],["Drones/año","4.5M","~2M est.","Ucrania (2.25x)"],["Fabricantes drones","~500","~100","Ucrania (5x)"],["Bajas totales","~500K","~1.2M","Ucrania (menor)"],["Muertos/día '25","No oficial","~390","Ucrania"],["Ayuda externa","$200B+","$10B+","Ucrania (20x)"],["Aviación","F-16 limitados","Superioridad","Rusia"],["Innovación","Muy alta","Baja","Ucrania"],["Moral","Alta","Cuestionable","Ucrania"]
+            ].map(([i,u,r,v],x)=>(
+              <tr key={x} style={{background:x%2===0?T.ta:"transparent"}}>
+                <td style={{padding:"5px 8px",borderBottom:`1px solid ${T.bdr}`,fontWeight:600}}>{i}</td>
+                <td style={{padding:"5px 8px",borderBottom:`1px solid ${T.bdr}`,textAlign:"center",color:UB}}>{u}</td>
+                <td style={{padding:"5px 8px",borderBottom:`1px solid ${T.bdr}`,textAlign:"center",color:RR}}>{r}</td>
+                <td style={{padding:"5px 8px",borderBottom:`1px solid ${T.bdr}`,textAlign:"center",color:v.includes("Ucrania")?"#27ae60":"#e67e22"}}>{v}</td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+      <BarChartH data={[{label:"Rusia",v:6.3,color:RR},{label:"Colombia",v:3.36},{label:"Uruguay",v:2.31},{label:"Ecuador",v:2.22},{label:"Chile",v:1.58},{label:"Bolivia",v:1.37},{label:"Brasil",v:0.97},{label:"Paraguay",v:0.93},{label:"Perú",v:0.91,color:T.acc},{label:"Argentina",v:0.62}]}
+        color="#3498db" maxVal={7} title="Gasto Militar % PBI: contexto regional (2024)" source="SIPRI (2025), Zona Militar. Perú: 0.91% = 14% del nivel ruso" T={T} highlight="Perú"/>
+    </div>}
+
+    {tab==="sources"&&<div className="fu">
+      <h2 style={{fontSize:15,color:T.hd,margin:"0 0 3px"}}>Fuentes Bibliográficas Verificables</h2>
+      <p style={{fontSize:10,color:T.tx3,margin:"0 0 12px"}}>Clic en los enlaces para verificar cada dato en la fuente original.</p>
+      {FUENTES.map((f,i)=>(<div key={i} style={{padding:"6px 0",borderBottom:`1px solid ${T.bdr}`}}>
+        <span style={{fontSize:13,fontWeight:800,color:T.tx}}>{f.o}</span>
+        <span style={{fontSize:12,color:T.tx2,marginLeft:8}}>{f.d}</span>
+        {f.u&&<a href={f.u} target="_blank" rel="noreferrer" style={{display:"block",fontSize:10,color:T.lk,marginTop:1,wordBreak:"break-all"}}>{f.u}</a>}
+      </div>))}
+      <div style={{background:T.ag,border:`1px solid ${T.acc}15`,borderRadius:8,padding:10,marginTop:14}}>
+        <p style={{fontSize:9,color:T.tx2,margin:0,lineHeight:1.5}}>
+          <strong style={{color:T.tx}}>Nota:</strong> Cifras aproximadas de fuentes abiertas (SIPRI, CSIS, CRS, CFR, Kiel Institute). Bajas son estimaciones de inteligencia occidental. Grupo 05, Aula "A" — ESCAP, FAP, 2025.
+        </p>
+      </div>
+    </div>}
+
+    <div style={{marginTop:30,padding:"12px 0",borderTop:`1px solid ${T.acc}10`,textAlign:"center"}}>
+      <div style={{fontSize:10,color:T.tx3}}>Grupo 05 · Aula "A" · II PTDANI · ESCAP · Fuerza Aérea del Perú · 2025</div>
+    </div>
+    </div>
+  </div>);
+}
+
+ReactDOM.render(React.createElement(App),document.getElementById("root"));
+</script>
+</body>
+</html>
